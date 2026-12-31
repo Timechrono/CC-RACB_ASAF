@@ -2,8 +2,11 @@ name: Gardien Anti-Veille Streamlit
 
 on:
   schedule:
-    - cron: "0 */4 * * *" # S'exécute automatiquement toutes les 4 heures
-  workflow_dispatch: # Permet de forcer le réveil manuellement depuis GitHub
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   reveiller-site:
@@ -24,3 +27,10 @@ jobs:
 
       - name: Exécution du script de réveil
         run: python wake_up.py
+
+      - name: Maintenir l'action GitHub active (anti-coupure 60 jours)
+        run: |
+          git config --global user.name "Gardien Bot"
+          git config --global user.email "bot@github.com"
+          git commit --allow-empty -m "Maintien activité workflow"
+          git push
