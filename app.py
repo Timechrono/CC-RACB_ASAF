@@ -450,11 +450,11 @@ try:
 
     with ThreadPoolExecutor(max_workers=1) as executor:
         future = executor.submit(recuperer_avec_timeout)
-        res = future.result(timeout=3.5)
+        res = future.result(timeout=5)
         if res and len(res) == 10:
             d_liv, d_his, d_haut, d_milieu, d_bas, t_live, t_his, t_haut, t_milieu, t_bas = res
 except Exception as e:
-    t_live = "⚠️ Liaison Dropbox ralentie ou instable — Tentative de reconnexon en cours..."
+    t_live = "⚠️ La liaison avec le serveur a échoué — Tentative de reconnexon en cours..."
 
 # 🎯 EQUILIBRAGE PC : Réduction de Course 1 (Col 6) et élargissement de Chrono (Col 7)
 st.markdown("<style>@media (min-width: 769px) { .table-hist th:nth-child(1), .table-hist td:nth-child(1) { width: 8% !important; } .table-hist th:nth-child(2), .table-hist td:nth-child(2) { width: 32% !important; } .table-hist th:nth-child(3), .table-hist td:nth-child(3) { width: 21% !important; } .table-hist th:nth-child(4), .table-hist td:nth-child(4) { width: 10% !important; } .table-hist th:nth-child(5), .table-hist td:nth-child(5) { width: 5% !important; } .table-hist th:nth-child(6), .table-hist td:nth-child(6) { width: 11% !important; } .table-hist th:nth-child(7), .table-hist td:nth-child(7) { width: 25% !important; } }</style>", unsafe_allow_html=True)
